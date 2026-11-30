@@ -44,7 +44,9 @@ function gagnant(_data) {
 
 function convertirSecondes(totalSecondes) {
   const minutes = Math.floor(totalSecondes / 60);
-  const secondes = (totalSecondes % 60).toString().padStart(2, "0");
+  const secondes = Math.round(totalSecondes % 60)
+    .toString()
+    .padStart(2, "0");
   return `${minutes} min ${secondes} s`;
 }
 
@@ -137,6 +139,52 @@ function filterTab(_data) {
   });
 }
 
+function ajoutTitre(_hook) {
+  const titreTh = document.createElement("th");
+  titreTh.textContent = formaterCasse("écart gagnant");
+  _hook.appendChild(titreTh);
+}
+
+function calculEcart(_data, _hook) {
+  const tritab = _data.sort((a, b) => a.temps - b.temps);
+  const meilleurTemps = tritab[0].temps;
+  // console.log(meilleurTemps)
+
+  const ecart = tritab.forEach((time) => {
+    let ecartPlus = time.temps - meilleurTemps;
+    // console.log(ecartPlus);
+
+    let myRows = document.querySelector("tbody tr");
+    let myCellEcart = myRows.insertCell();
+
+    myCellEcart.textContent = `+ ${ecartPlus} s`;
+
+    _hook.appendChild(myRows);
+  });
+}
+function tempsMoyen(_data, _hook) {
+  const myLiMoyenne = document.createElement("li");
+   _hook.appendChild(myLiMoyenne);
+  const mySpanMoyenne = document.createElement("span");
+
+  let moyenne =
+    _data.reduce((accu, temps) => {
+      return accu + temps.temps;
+    }, 0) / _data.length;
+
+  const minutes = Math.floor(moyenne / 60);
+  const secondes = Math.round(moyenne % 60)
+    .toString()
+    .padStart(2, "0");
+  console.log(moyenne);
+
+  myLiMoyenne.appendChild(mySpanMoyenne);
+ 
+  myLiMoyenne.innerHTML= ` Temps moyen : <span>${minutes} minutes et ${secondes} secondes </span>`;
+
+  
+}
+
 // ------------------------ FIN FUNCTION -----------------------
 
 fetch("assets/json/resultat10000metres.json")
@@ -152,6 +200,10 @@ fetch("assets/json/resultat10000metres.json")
     filtrePays(data);
 
     filterTab(data);
+    ajoutTitre(myTrHead);
+
+    calculEcart(data, myTabTB);
+    tempsMoyen(data,myInfo);
   })
   .catch((error) => {
     console.error("error : " + error);
