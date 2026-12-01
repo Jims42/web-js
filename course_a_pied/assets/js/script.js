@@ -163,10 +163,11 @@ function calculEcart(_data, _hook) {
   });
 }
 function tempsMoyen(_data, _hook) {
-  const myLiMoyenne = document.createElement("li");
-   _hook.appendChild(myLiMoyenne);
+  const myLiMoyenne = document.createElement("li"); 
+  myLiMoyenne.textContent= "Temps moyen : ";
   const mySpanMoyenne = document.createElement("span");
-
+  mySpanMoyenne.id="moyenne"
+myLiMoyenne.appendChild(mySpanMoyenne);
   let moyenne =
     _data.reduce((accu, temps) => {
       return accu + temps.temps;
@@ -178,10 +179,9 @@ function tempsMoyen(_data, _hook) {
     .padStart(2, "0");
   console.log(moyenne);
 
-  myLiMoyenne.appendChild(mySpanMoyenne);
- 
-  myLiMoyenne.innerHTML= ` Temps moyen : <span>${minutes} minutes et ${secondes} secondes </span>`;
-
+  mySpanMoyenne.textContent= `${minutes} minutes et ${secondes} secondes`;
+  
+_hook.appendChild(myLiMoyenne);
   
 }
 
