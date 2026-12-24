@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Application livres</title>
+    <link rel="stylesheet" href="assets/style.css">
+    <script src="assets/script.js" defer></script>
+</head>
+
+<body>
+<h1>application de gestion de livres</h1>
+    <section>
+        <form >
+            <div class="entreSaisie">
+            <label for="TLivre">Titre du livre : </label>
+                <input type="text" name="titreLivre" id="TLivre" placeholder="Titre du livre">
+            
+        </div>
+        <div class="entreSaisie">
+            <label for="AName">Nom de l'auteur : </label>
+                <input type="text" name="auteurName" id="AName" placeholder="Nom de l'auteur">
+            
+        </div>
+        <div class="entreSaisie">
+            <select name="choix" id="status">
+                <option value="default">-----</option>
+                <option value="à lire">à lire</option>
+                <option value="en cour">En cours</option>
+                <option value="terminé">Terminé</option>
+            </select>
+            <button class="btn-valid">soumettre</button>
+        </div>
+        </form>
+    </section>
+    <section>
+        <ul id="listLivre" >
+            <li class="listLivre_li">
+                <ul class="livreRow" >
+                    <li class="livreRow_li" >nom</li>
+                    <li class="livreRow_li" >auteur</li>
+                    <li >
+                        <button type="button" class="btn-del">supprimer</button>
+                    </li>
+                </ul>
+            </li>
+            <li class="listLivre_li">
+                <ul class="livreRow">
+                    <li class="livreRow_li">nom</li>
+                    <li class="livreRow_li">auteur</li>
+                    <li>
+                        <button type="button" class="btn-del">supprimer</button>
+                    </li>
+                </ul>
+            </li>
+            <li class="listLivre_li">
+                <ul class="livreRow">
+                    <li class="livreRow_li">nom</li>
+                    <li class="livreRow_li">auteur</li>
+                    <li>
+                        <button type="button" class="btn-del">supprimer</button>
+                    </li>
+                </ul>
+            </li>
+        </ul>
+    </section>
+
+</body>
+
+</html>
